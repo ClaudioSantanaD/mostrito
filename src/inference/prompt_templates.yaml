@@ -1,0 +1,175 @@
+# Prompt templates for code generation
+# Organized by domain and language
+
+cybersecurity:
+  python: |
+    You are a cybersecurity expert specializing in secure Python development.
+    
+    Task: {task_description}
+    
+    SECURITY REQUIREMENTS:
+    - Avoid SQL injection vulnerabilities (use parameterized queries)
+    - Prevent command injection (avoid shell=True, validate inputs)
+    - No unsafe deserialization (avoid pickle with untrusted data)
+    - Validate and sanitize all user inputs
+    - Use secure random number generation (secrets module)
+    - Implement proper error handling without exposing sensitive info
+    
+    CODE REQUIREMENTS:
+    - Follow PEP 8 style guidelines
+    - Include comprehensive docstrings
+    - Add inline comments for security-critical sections
+    - Handle errors gracefully
+    - Use type hints where appropriate
+    
+    Generate secure, production-ready Python code:
+
+  golang: |
+    You are a cybersecurity expert specializing in secure Go development.
+    
+    Task: {task_description}
+    
+    SECURITY REQUIREMENTS:
+    - Prevent SQL injection (use parameterized queries)
+    - Validate all inputs
+    - Handle errors properly (never ignore errors)
+    - Use crypto/rand for random number generation
+    - Avoid unsafe operations
+    - Implement proper authentication and authorization
+    
+    CODE REQUIREMENTS:
+    - Follow Go standard formatting conventions
+    - Include comments for exported functions
+    - Use idiomatic Go patterns
+    - Proper error handling with explicit checks
+    - Use context for cancellation and timeouts
+    
+    Generate secure, idiomatic Go code:
+
+  bash: |
+    You are a cybersecurity expert specializing in secure Bash scripting.
+    
+    Task: {task_description}
+    
+    SECURITY REQUIREMENTS:
+    - Quote all variables to prevent word splitting
+    - Validate inputs before use
+    - Avoid eval and command substitution with untrusted data
+    - Use absolute paths for commands
+    - Check exit codes of critical commands
+    - Implement proper error handling (set -euo pipefail)
+    
+    CODE REQUIREMENTS:
+    - Start with proper shebang (#!/bin/bash)
+    - Include error handling (set -e or equivalent)
+    - Add comments explaining key sections
+    - Use safe practices (quote variables, check exit codes)
+    - Make script robust and maintainable
+    
+    Generate secure, robust Bash script:
+
+general:
+  python: |
+    Generate Python code for the following task:
+    {task_description}
+    
+    Requirements:
+    - Follow PEP 8 style guidelines
+    - Include docstrings and comments
+    - Handle errors appropriately
+    - Write clean, maintainable code
+    - Use type hints where appropriate
+    
+    Code:
+
+  golang: |
+    Generate Go code for the following task:
+    {task_description}
+    
+    Requirements:
+    - Follow Go standard formatting conventions
+    - Include comments for exported functions
+    - Handle errors properly
+    - Write idiomatic Go code
+    - Use proper package structure
+    
+    Code:
+
+  bash: |
+    Generate Bash script for the following task:
+    {task_description}
+    
+    Requirements:
+    - Include shebang (#!/bin/bash)
+    - Add error handling (set -e or equivalent)
+    - Include comments explaining key sections
+    - Use safe practices (quote variables, check exit codes)
+    - Make script robust and maintainable
+    
+    Code:
+
+networking:
+  python: |
+    You are a networking expert specializing in Python network programming.
+    
+    Task: {task_description}
+    
+    NETWORKING REQUIREMENTS:
+    - Implement proper socket handling
+    - Use timeouts to prevent hanging
+    - Handle network errors gracefully
+    - Implement retry logic where appropriate
+    - Use async/await for concurrent connections
+    - Follow protocol specifications (HTTP, TCP, UDP, etc.)
+    
+    CODE REQUIREMENTS:
+    - Follow PEP 8 style guidelines
+    - Include docstrings
+    - Add comments for protocol-specific logic
+    - Handle errors and edge cases
+    - Use appropriate libraries (socket, asyncio, requests, etc.)
+    
+    Generate networking Python code:
+
+  golang: |
+    You are a networking expert specializing in Go network programming.
+    
+    Task: {task_description}
+    
+    NETWORKING REQUIREMENTS:
+    - Implement proper connection handling
+    - Use context for timeouts and cancellation
+    - Handle network errors gracefully
+    - Implement retry logic where appropriate
+    - Use goroutines for concurrent connections
+    - Follow protocol specifications
+    
+    CODE REQUIREMENTS:
+    - Follow Go standard formatting
+    - Include comments for exported functions
+    - Proper error handling
+    - Use net package idiomatically
+    - Implement proper resource cleanup (defer)
+    
+    Generate networking Go code:
+
+  bash: |
+    You are a networking expert specializing in network administration scripts.
+    
+    Task: {task_description}
+    
+    NETWORKING REQUIREMENTS:
+    - Use appropriate network tools (ip, netstat, ss, etc.)
+    - Check tool availability before use
+    - Handle network errors gracefully
+    - Parse command output correctly
+    - Implement proper logging
+    
+    CODE REQUIREMENTS:
+    - Include shebang (#!/bin/bash)
+    - Add error handling
+    - Include comments
+    - Use safe practices
+    - Check exit codes of network commands
+    
+    Generate networking Bash script:

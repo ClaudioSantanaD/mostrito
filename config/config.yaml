@@ -1,0 +1,327 @@
+# Cybersecurity Chatbot Configuration
+# Multi-model architecture with domain-aware routing
+
+# Modelos LLM por Dominio
+models:
+  llm:
+    cybersecurity:
+      primary: redsage-qwen3-8b-q8_0
+      backup: senecallm-qwen2.5-7b-q8_0
+      specialization: "Threat analysis, vulnerability management, offensive techniques"
+    
+    golang:
+      primary: llama-3.1-8b-golang-coder-q8_0
+      specialization: "Golang style guides, best practices, idiomatic code"
+    
+    networking:
+      primary: llama-3.1-8b-computer-networks-q8_0
+      specialization: "OSPF, BGP, TCP/IP, network configuration, RFCs"
+    
+    python:
+      primary: redsage-qwen3-8b-q8_0
+      specialization: "Python for cybersecurity, secure coding"
+    
+    bash:
+      primary: redsage-qwen3-8b-q8_0
+      specialization: "Bash scripting, automation, security"
+  
+  embeddings:
+    cybersecurity:
+      model: securebert2.0-cross-encoder
+      dimension: 768
+    
+    bash:
+      model: qwen2.5-coder-shell
+      dimension: 768
+    
+    general:
+      model: nomic-embed-text
+      dimension: 768
+  
+  vulnerability_detection:
+    model: securebert2.0-code-vuln-detection
+    threshold: 0.7
+    enabled: true
+
+# Domain Router Configuration
+domain_router:
+  confidence_threshold: 0.6
+  multi_domain_strategy: "decompose"  # o "primary_domain"
+  domain_keywords:
+    cybersecurity:
+      - "vulnerability"
+      - "vulnerabilities"
+      - "exploit"
+      - "exploits"
+      - "attack"
+      - "attacks"
+      - "security"
+      - "penetration"
+      - "malware"
+      - "threat"
+      - "threats"
+      - "cve"
+      - "injection"
+      - "xss"
+      - "csrf"
+      - "vulnerabilidad"
+      - "vulnerabilidades"
+      - "ataque"
+      - "ataques"
+      - "seguridad"
+      - "hackear"
+      - "hacked"
+      - "hacking"
+      - "scan"
+      - "scanning"
+      - "scanner"
+      - "nmap"
+      - "metasploit"
+      - "pentesting"
+      - "pentest"
+      - "sql injection"
+      - "buffer overflow"
+      - "backdoor"
+    golang:
+      - "golang"
+      - "go lang"
+      - "goroutine"
+      - "goroutines"
+      - "channel"
+      - "channels"
+      - "interface"
+      - "interfaces"
+      - "go module"
+      - "go modules"
+      - "concurrent"
+      - "concurrency"
+      - "go code"
+      - "go programming"
+    networking:
+      - "network"
+      - "networks"
+      - "networking"
+      - "router"
+      - "routers"
+      - "switch"
+      - "switches"
+      - "protocol"
+      - "protocols"
+      - "tcp"
+      - "udp"
+      - "ospf"
+      - "bgp"
+      - "packet"
+      - "packets"
+      - "firewall"
+      - "firewalls"
+      - "port"
+      - "ports"
+      - "ip address"
+      - "subnet"
+      - "routing"
+    python:
+      - "python"
+      - "pip"
+      - "django"
+      - "flask"
+      - "pandas"
+      - "numpy"
+      - "python code"
+      - "python script"
+      - "python programming"
+    bash:
+      - "bash"
+      - "shell"
+      - "script"
+      - "scripts"
+      - "awk"
+      - "sed"
+      - "grep"
+      - "command"
+      - "commands"
+      - "bash script"
+      - "shell script"
+
+# Model Management
+model_management:
+  model_idle_timeout_minutes: 5
+  enable_dynamic_loading: true
+  preload_model: "redsage-qwen3-8b-q8_0"  # Modelo por defecto
+  unload_strategy: "lru"  # Least Recently Used
+
+# Ollama Configuration
+ollama:
+  base_url: "http://localhost:11434"
+  generation:
+    temperature: 0.7
+    top_p: 0.9
+    max_tokens: 4096
+    num_ctx: 8192  # Context window
+  timeout_seconds: 300
+
+# Base de Datos Vectorial
+vector_db:
+  backend: chromadb  # o qdrant
+  path: ./data/vectordb
+  collections:
+    cybersecurity_docs:
+      embedding_model: securebert2.0
+      description: "Cybersecurity documentation and best practices"
+    golang_docs:
+      embedding_model: nomic-embed-text
+      description: "Golang documentation and examples"
+    networking_docs:
+      embedding_model: nomic-embed-text
+      description: "Networking protocols and configuration guides"
+    python_docs:
+      embedding_model: nomic-embed-text
+      description: "Python documentation for security applications"
+    bash_docs:
+      embedding_model: qwen2.5-coder-shell
+      description: "Bash scripting and automation guides"
+
+# RAG Configuration
+rag:
+  chunk_size: 512
+  chunk_overlap: 50
+  top_k: 5
+  min_similarity: 0.7
+  use_reranking: true  # Para ciberseguridad
+  document_dirs:
+    cybersecurity: ./docs/cybersecurity
+    golang: ./docs/golang
+    networking: ./docs/networking
+    python: ./docs/python
+    bash: ./docs/bash
+
+# HuggingFace Datasets Configuration
+datasets:
+  cache_dir: ./data/datasets_cache
+  processed_dir: ./data/datasets_processed
+  
+  # Datasets por dominio (Priority 1-2)
+  cybersecurity:
+    - name: "jason-oneal/mitre-stix-cve-exploitdb-dataset-alpaca-chatml-harmony"
+      max_samples: 15000
+      priority: 1
+    - name: "AlicanKiraz0/Cybersecurity-Dataset-Fenrir-v2.0"
+      max_samples: 10000
+      priority: 1
+    - name: "Waiper/ExploitDB_DataSet"
+      max_samples: 20000
+      priority: 2
+    - name: "suryanshp1/kali-linux-pentesting-data"
+      max_samples: 5000
+      priority: 1
+    - name: "CIRCL/vulnerability-cwe-patch"
+      max_samples: 8000
+      priority: 2
+  
+  golang:
+    - name: "smcleod/golang-coder"
+      max_samples: 20000
+      sampling_strategy: "random"
+      priority: 1
+    - name: "ExAi/Code-Golang-QA-2k"
+      max_samples: 2000
+      priority: 1
+  
+  python:
+    - name: "ammarnasr/Python-Security-Code-Dataset"
+      max_samples: 10000
+      priority: 1
+  
+  bash:
+    - name: "jragsdale1/ShIO-bash-26.1"
+      max_samples: 3000
+      priority: 1
+    - name: "aelhalili/bash-commands-dataset"
+      max_samples: 840
+      priority: 1
+    - name: "Mitchins/NL-SHELL-MULTI"
+      max_samples: 3000
+      priority: 2
+  
+  networking:
+    - name: "darkknight25/Networking_Commands_Dataset"
+      max_samples: 5000
+      priority: 1
+    - name: "RazinAleks/SO-Python_QA-Networking_and_APIs_class"
+      max_samples: 3000
+      priority: 2
+    - name: "Devilishcode/Debian_Hacking_Networking"
+      max_samples: 2000
+      priority: 2
+  
+  # Configuración de procesamiento
+  processing:
+    min_length: 50
+    max_length: 8192
+    remove_duplicates: true
+    chunk_size: 512
+    chunk_overlap: 50
+    batch_size: 32
+
+# HRM Agent Configuration
+hrm:
+  max_subtasks: 5
+  max_iterations: 3
+  planning_temperature: 0.3
+  execution_temperature: 0.7
+  enable_domain_routing: true
+
+# Memory System Configuration
+memory:
+  short_term_db: ./data/memory/short_term.db
+  long_term_db: ./data/memory/long_term.db
+  max_history_messages: 50
+  cleanup_days: 30
+  enable_success_scoring: true
+  feedback_keywords:
+    positive:
+      - "gracias"
+      - "perfecto"
+      - "excelente"
+      - "funciona"
+      - "correcto"
+      - "thanks"
+      - "perfect"
+      - "excellent"
+      - "works"
+    negative:
+      - "error"
+      - "falla"
+      - "incorrecto"
+      - "no funciona"
+      - "mal"
+      - "wrong"
+      - "incorrect"
+      - "doesn't work"
+
+# Resource Monitoring
+resources:
+  max_ram_gb: 28
+  enable_memory_monitoring: true
+  memory_check_interval_seconds: 30
+  auto_cleanup_on_high_memory: true
+  ram_warning_threshold_gb: 26
+
+# CLI Configuration
+cli:
+  theme: monokai
+  show_progress: true
+  stream_responses: true
+  show_model_info: true  # Mostrar qué modelo se está usando
+  show_security_warnings: true
+  save_long_responses: true
+  response_file_prefix: "respuesta"
+  max_display_length: 10000
+
+# Logging Configuration
+logging:
+  level: INFO
+  file: ./logs/chatbot.log
+  max_file_size_mb: 10
+  backup_count: 5
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
